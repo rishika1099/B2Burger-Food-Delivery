@@ -33,3 +33,16 @@
 .address-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 16px; }
 .pay-form .btn-purchase { margin: 0; }
 @media (max-width: 600px) { .address-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* Payment page */
+.pay { max-width: 520px; }
+.pay-total { margin: 0 0 20px; font-size: 2em; }
+.card-logos { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.card-logos i { color: whitesmoke; font-size: 34px; transition: 0.2s; }
+.card-logos .faded { opacity: 0.2; }
+.card-logos .found { color: #51eb32; }
+#card-brand { color: whitesmoke; }
+.card-row { grid-template-columns: 1fr 1fr; }
+.checkout-form [aria-invalid] { outline: 2px solid #ff6b6b; }
+.page .hint { color: #bbb; font-size: 0.95em; }
+@media (max-width: 600px) { .card-row { gap: 16px; grid-template-columns: 1fr 1fr; } .card-logos i { font-size: 28px; } .card-logos { gap: 7px; } }

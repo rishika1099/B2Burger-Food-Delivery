@@ -42,7 +42,6 @@ CREATE TABLE IF NOT EXISTS orders (
     phone          VARCHAR(15)  NOT NULL,
     payment_method ENUM('cod', 'online') NOT NULL,
     payment_status ENUM('pending', 'paid') NOT NULL,
-    stripe_session VARCHAR(255) NULL,
     total          DECIMAL(10,2) NOT NULL,
     created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)

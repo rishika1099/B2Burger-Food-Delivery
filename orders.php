@@ -1,14 +1,12 @@
 <?php
 require 'includes/app.php';
 require 'includes/layout.php';
-require 'includes/stripe.php';
 
 if (!user()) {
     redirect('login.php');
 }
 $placed = $_SESSION['placed'] ?? null;
-$pay_error = $_SESSION['pay_error'] ?? false;
-unset($_SESSION['placed'], $_SESSION['pay_error']);
+unset($_SESSION['placed']);
 
 $orders = query('SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC', [user()['id']])->fetchAll();
 $lines = [];
@@ -22,9 +20,6 @@ page_top('B2BURGER | ORDERS', 'menu.css', false, '<link rel="stylesheet" href="o
             <h2 class="headings">YOUR ORDERS:</h2>
             <?php if ($placed): ?>
             <p class="notice" role="status">Thank you for your purchase. Order #<?= e($placed) ?> has been placed.</p>
-            <?php endif ?>
-            <?php if ($pay_error): ?>
-            <p class="notice error" role="alert">The payment page could not be opened. Your order is saved, so you can try again below.</p>
             <?php endif ?>
             <?php if (!$orders): ?>
             <p>No orders yet. <a href="menu.php">See the menu</a></p>
@@ -47,8 +42,7 @@ page_top('B2BURGER | ORDERS', 'menu.css', false, '<link rel="stylesheet" href="o
                 </table>
                 <p class="order-total"><strong>Total</strong> $<?= e($order['total']) ?></p>
                 <?php if ($order['payment_method'] === 'online' && $order['payment_status'] === 'pending'): ?>
-                <form method="post" action="pay.php" class="checkout-form pay-form">
-                    <?= csrf_field() ?>
+                <form method="get" action="pay.php" class="checkout-form pay-form">
                     <input type="hidden" name="order" value="<?= $order['id'] ?>">
                     <button class="btn btn-purchase" type="submit">PAY NOW</button>
                 </form>

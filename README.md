@@ -13,7 +13,7 @@ A burger restaurant website where customers browse a menu, fill a cart, create a
 - 20 menu items in four categories, read from the database
 - Cart with quantities from 1 to 20, kept if you have to log in at checkout
 - US delivery address, saved at signup and filled in at checkout
-- Cash on delivery, or online payment on Stripe's checkout page in test mode
+- Cash on delivery, or a practice card payment page that detects the card type
 - My Account page to edit name, email, phone, saved address and password. Changing the email, phone or password needs the current password.
 - Order history that only the customer who ordered can see
 - Prices and totals are calculated on the server. Forms carry a CSRF token and all queries use prepared statements.
@@ -31,7 +31,11 @@ The defaults in `includes/config.php` match a fresh XAMPP install (user `root`, 
 
 ## Online payment
 
-Set the environment variable `STRIPE_SECRET_KEY` to a Stripe **test** key (`sk_test_...`). Live keys are refused, so no real money can move. Pay with Stripe's test card `4242 4242 4242 4242`, any future date and any CVC. Without a key, online orders are marked as paid without a payment page.
+`pay.php` is a practice payment page. It recognizes Visa, Mastercard, American Express, Discover, Diners Club and JCB as the number is typed, and checks the number, expiry date and security code. The card details stay in the browser: they are never sent to the server or saved. No money moves, and only the card networks' published test numbers are accepted:
+
+- `4242 4242 4242 4242` (Visa), `5555 5555 5555 4444` (Mastercard), `3782 822463 10005` (American Express), `6011 1111 1111 1117` (Discover), `3056 9300 0902 0004` (Diners Club), `3566 0020 2036 0505` (JCB)
+- `4000 0000 0000 0002` shows a declined card
+- Use any future expiry date, and any security code of 3 digits (4 for American Express)
 
 ## Hosted demo
 

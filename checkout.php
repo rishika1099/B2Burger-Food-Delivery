@@ -1,7 +1,6 @@
 <?php
 require 'includes/app.php';
 require 'includes/layout.php';
-require 'includes/stripe.php';
 
 $posted = $_SERVER['REQUEST_METHOD'] === 'POST';
 if ($posted) {
@@ -46,11 +45,9 @@ if ($posted) {
     } else {
         db()->beginTransaction();
         try {
-            // Without a Stripe key there is no payment page, so online orders count as paid.
-            $status = $payment === 'online' && !stripe_key() ? 'paid' : 'pending';
             query(
-                'INSERT INTO orders (user_id, address, phone, payment_method, payment_status, total) VALUES (?, ?, ?, ?, ?, ?)',
-                [user()['id'], format_address($address), clean_phone($phone), $payment, $status, $total]
+                'INSERT INTO orders (user_id, address, phone, payment_method, payment_status, total) VALUES (?, ?, ?, ?, \'pending\', ?)',
+                [user()['id'], format_address($address), clean_phone($phone), $payment, $total]
             );
             $order = db()->lastInsertId();
             if ($save_address) {
@@ -71,8 +68,8 @@ if ($posted) {
             throw $e;
         }
         unset($_SESSION['cart']);
-        if ($payment === 'online' && $status === 'pending') {
-            start_payment(['id' => $order, 'stripe_session' => null]);
+        if ($payment === 'online') {
+            redirect("pay.php?order=$order");
         }
         $_SESSION['placed'] = $order;
         redirect('orders.php');
