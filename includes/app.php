@@ -99,7 +99,7 @@ function log_in(int $id): never
     session_regenerate_id(true);
     $_SESSION['user_id'] = $id;
     unset($_SESSION['signed_up']);
-    redirect(empty($_SESSION['cart']) ? 'menu.php' : 'checkout.php');
+    redirect(!cart() ? 'menu.php' : 'checkout.php');
 }
 
 /** Keeps digits only, so "98765 43210" and "9876543210" are the same phone. */
@@ -139,10 +139,35 @@ function is_duplicate(PDOException $e): bool
     return ($e->errorInfo[1] ?? 0) === 1062;
 }
 
+/** Turns {"item id": quantity} into a clean cart, dropping anything that makes no sense. */
+function read_cart(string $json): array
+{
+    $cart = [];
+    foreach ((array) json_decode($json, true) as $id => $quantity) {
+        if (is_int($id) && $id > 0 && is_int($quantity) && $quantity > 0) {
+            $cart[$id] = min($quantity, MAX_QUANTITY);
+        }
+    }
+    return array_slice($cart, 0, 100, true);
+}
+
+/** The cart is a cookie shared with cart.js, so it survives reloads and server restarts. */
+function cart(): array
+{
+    return is_string($_COOKIE['cart'] ?? null) ? read_cart($_COOKIE['cart']) : [];
+}
+
+function save_cart(array $cart): void
+{
+    global $https;
+    $_COOKIE['cart'] = json_encode((object) $cart);
+    setcookie('cart', $_COOKIE['cart'], ['expires' => $cart ? time() + 604800 : 1, 'path' => '/', 'samesite' => 'Lax', 'secure' => $https]);
+}
+
 /** Prices always come from the database, never from the browser. Money is added up in cents. */
 function cart_lines(): array
 {
-    $cart = $_SESSION['cart'] ?? [];
+    $cart = cart();
     if (!$cart) {
         return [[], '0.00'];
     }

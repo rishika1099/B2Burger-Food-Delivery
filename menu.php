@@ -39,7 +39,7 @@ page_top('B2BURGER | MENU', 'menu.css', true, '<script src="cart.js" defer></scr
         </section>
         <br><br><br>
         <?php endforeach ?>
-        <div class="container content-section" id="cart" data-saved="<?= e(json_encode((object) ($_SESSION['cart'] ?? []))) ?>">
+        <div class="container content-section" id="cart" data-saved="<?= e(json_encode((object) cart())) ?>">
             <div class="cart-row">
                 <span class="cart-item cart-header cart-column">ITEM</span>
                 <span class="cart-price cart-header cart-column">PRICE</span>

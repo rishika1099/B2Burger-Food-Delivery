@@ -27,14 +27,25 @@ function ready() {
     restoreCart()
 }
 
-// Sends item ids and quantities to the server, which looks up the prices itself.
-function purchaseClicked(event) {
+function cartContents() {
     var items = {}
     var cartRows = document.querySelectorAll('.cart-items .cart-row')
     for (var i = 0; i < cartRows.length; i++) {
         items[cartRows[i].dataset.id] = parseInt(cartRows[i].getElementsByClassName('cart-quantity-input')[0].value)
     }
-    if (cartRows.length == 0) {
+    return items
+}
+
+// Keeps the cart for a week in a cookie, so a reload does not empty it.
+function saveCart() {
+    document.cookie = 'cart=' + encodeURIComponent(JSON.stringify(cartContents())) +
+        '; path=/; max-age=604800; SameSite=Lax' + (location.protocol == 'https:' ? '; Secure' : '')
+}
+
+// Sends item ids and quantities to the server, which looks up the prices itself.
+function purchaseClicked(event) {
+    var items = cartContents()
+    if (Object.keys(items).length == 0) {
         event.preventDefault()
         alert('Your cart is empty')
         return
@@ -42,7 +53,7 @@ function purchaseClicked(event) {
     event.target.elements['items'].value = JSON.stringify(items)
 }
 
-// Puts back the cart kept by the server, for example after "Change cart" at checkout.
+// Puts back the saved cart, for example after a reload or "Change cart" at checkout.
 function restoreCart() {
     var saved = JSON.parse(document.getElementById('cart').dataset.saved)
     for (var id in saved) {
@@ -123,4 +134,5 @@ function updateCartTotal() {
     }
     total = Math.round(total * 100) / 100
     document.getElementsByClassName('cart-total-price')[0].innerText = '$' + total
+    saveCart()
 }

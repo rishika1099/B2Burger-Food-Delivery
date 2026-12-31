@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $error = 'Wrong email, phone or password.';
 }
-account_top('LOGIN', 'Login to your account', $error, $new ? 'Account created. Log in to continue.' : '');
+account_top('LOGIN', 'Login to your account', $error, $new ? 'Account created. Log in to continue.' : (cart() ? 'Log in to finish your order. Your cart is saved.' : ''));
 ?>
                 <form method="post">
                     <?= csrf_field() ?>

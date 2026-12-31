@@ -9,13 +9,7 @@ if ($posted) {
 
 // Step 1: the menu page sends the cart as {"item id": quantity}.
 if ($posted && field('action') === 'cart') {
-    $cart = [];
-    foreach ((array) json_decode(field('items'), true) as $id => $quantity) {
-        if (is_int($id) && $id > 0 && is_int($quantity) && $quantity > 0) {
-            $cart[$id] = min($quantity, MAX_QUANTITY);
-        }
-    }
-    $_SESSION['cart'] = array_slice($cart, 0, 100, true);
+    save_cart(read_cart(field('items')));
     redirect('checkout.php');
 }
 
@@ -67,7 +61,7 @@ if ($posted) {
             db()->rollBack();
             throw $e;
         }
-        unset($_SESSION['cart']);
+        save_cart([]);
         if ($payment === 'online') {
             redirect("pay.php?order=$order");
         }
