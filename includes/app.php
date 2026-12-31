@@ -3,12 +3,20 @@ declare(strict_types=1);
 
 const MAX_QUANTITY = 20;
 
+$https = ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || !empty($_SERVER['HTTPS']);
 session_start([
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
-    'cookie_secure' => ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || !empty($_SERVER['HTTPS']),
+    'cookie_secure' => $https,
     'use_strict_mode' => true,
 ]);
+
+// The form token lives in its own cookie, not in the session, so a form that is
+// already open still works after the server restarts or the session times out.
+if (!is_string($_COOKIE['csrf'] ?? null) || !preg_match('/^[0-9a-f]{64}$/', $_COOKIE['csrf'])) {
+    $_COOKIE['csrf'] = bin2hex(random_bytes(32));
+    setcookie('csrf', $_COOKIE['csrf'], ['path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
+}
 
 function db(): PDO
 {
@@ -68,16 +76,15 @@ function field(string $name): string
 
 function csrf_field(): string
 {
-    $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
-    return '<input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '">';
+    return '<input type="hidden" name="csrf" value="' . $_COOKIE['csrf'] . '">';
 }
 
 /** Rejects forms that did not come from this site. */
 function check_csrf(): void
 {
-    if (!hash_equals($_SESSION['csrf'] ?? '', field('csrf')) || field('csrf') === '') {
+    if (!hash_equals($_COOKIE['csrf'], field('csrf'))) {
         http_response_code(400);
-        exit('This form has expired. Go back, reload the page and try again.');
+        exit('This form could not be checked. Make sure cookies are allowed, then <a href="' . e(basename($_SERVER['SCRIPT_NAME'])) . '">open the page again</a>.');
     }
 }
 
