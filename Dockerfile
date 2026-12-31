@@ -5,7 +5,7 @@ RUN apt-get update \
  && docker-php-ext-install pdo_mysql
 
 # Render sets PORT, and 10000 is its default. A small worker limit suits the free 512 MB plan.
-ENV PORT=10000 DEMO=1
+ENV PORT=10000
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
  && sed -i 's/^Listen 80$/Listen ${PORT}/' /etc/apache2/ports.conf \
  && sed -i 's/\*:80>/*:${PORT}>/' /etc/apache2/sites-available/000-default.conf \

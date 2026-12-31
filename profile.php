@@ -65,7 +65,6 @@ page_top('B2BURGER | MY ACCOUNT', 'menu.css', false, '<link rel="stylesheet" hre
 ?>
         <main class="page">
             <h2 class="headings">MY ACCOUNT:</h2>
-            <?= demo_note() ?>
             <?php if ($saved): ?>
             <p class="notice" role="status"><?= e($saved) ?></p>
             <?php endif ?>

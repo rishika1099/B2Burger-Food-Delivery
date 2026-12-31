@@ -27,7 +27,7 @@ page_top('B2BURGER | ORDERS', 'menu.css', false, '<link rel="stylesheet" href="o
             <?php foreach ($orders as $order): ?>
             <section class="order">
                 <h3>Order #<?= $order['id'] ?></h3>
-                <p><?= e(date('j M Y, H:i', strtotime($order['created_at']))) ?>, <?= $order['payment_method'] === 'cod' ? 'cash on delivery' : 'paid online (demo)' ?></p>
+                <p><?= e(date('j M Y, H:i', strtotime($order['created_at']))) ?>, <?= $order['payment_method'] === 'cod' ? 'cash on delivery' : 'paid online' ?></p>
                 <p class="address">Deliver to: <?= e($order['address']) ?></p>
                 <table class="order-lines">
                     <tr><th>ITEM</th><th>PRICE</th><th>QUANTITY</th><th>AMOUNT</th></tr>

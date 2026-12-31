@@ -55,12 +55,6 @@ function e(string|int|float|null $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-/** The hosted copy sets DEMO=1. A normal install shows nothing. */
-function demo_note(): string
-{
-    return getenv('DEMO') ? '<p class="demo">Student demo: no food is delivered. Use made-up details. Accounts and orders are erased whenever the site restarts.</p>' : '';
-}
-
 function redirect(string $page): never
 {
     header("Location: $page", true, 303);

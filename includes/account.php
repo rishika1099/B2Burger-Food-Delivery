@@ -16,7 +16,6 @@ function account_top(string $title, string $heading, string $error): void
         <div class="bg-img">
             <div class="content">
                 <header><?= e($heading) ?></header>
-                <?= demo_note() ?>
                 <?php if ($error): ?>
                 <p class="error" role="alert"><?= e($error) ?></p>
                 <?php endif ?>

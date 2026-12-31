@@ -73,7 +73,6 @@ page_top('B2BURGER | CHECKOUT', 'menu.css', false, '<link rel="stylesheet" href=
 ?>
         <main class="page">
             <h2 class="headings">CHECKOUT:</h2>
-            <?= demo_note() ?>
             <?php if ($error): ?>
             <p class="notice error" role="alert"><?= e($error) ?></p>
             <?php endif ?>
@@ -101,7 +100,7 @@ page_top('B2BURGER | CHECKOUT', 'menu.css', false, '<link rel="stylesheet" href=
                 <fieldset>
                     <legend>Payment</legend>
                     <label><input type="radio" name="payment" value="cod" <?= $payment === 'cod' ? 'checked' : '' ?>> Cash on delivery</label>
-                    <label><input type="radio" name="payment" value="online" <?= $payment === 'online' ? 'checked' : '' ?>> Pay online (demo: no card needed, no money is taken)</label>
+                    <label><input type="radio" name="payment" value="online" <?= $payment === 'online' ? 'checked' : '' ?>> Pay online</label>
                 </fieldset>
                 <button class="btn btn-purchase" type="submit">PLACE ORDER</button>
             </form>

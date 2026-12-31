@@ -30,7 +30,7 @@ The defaults in `includes/config.php` match a fresh XAMPP install (user `root`, 
 
 ## Hosted demo
 
-`Dockerfile` and `start.sh` run Apache and MariaDB in one container for Render's free plan. That plan has no permanent disk, so accounts and orders are erased whenever the container restarts. The demo shows a notice saying so.
+`Dockerfile` and `start.sh` run Apache and MariaDB in one container for Render's free plan. That plan has no permanent disk, so accounts and orders are erased whenever the container restarts.
 
 ## Database
 

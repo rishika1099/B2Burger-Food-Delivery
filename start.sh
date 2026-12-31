@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs MariaDB and Apache in one container for the hosted demo.
+# Runs MariaDB and Apache in one container.
 set -euo pipefail
 
 install -d -o mysql -g mysql /run/mysqld
