@@ -40,18 +40,7 @@ account_top('LOGIN', 'Login to your account', $error, $new ? 'Account created. L
                         <input type="submit" value="LOGIN">
                     </div>
                 </form>
-                <div class="login">
-                    Or login with
-                </div>
-                <div class="links">
-                    <div class="facebook">
-                        <i class="fab fa-facebook-f"><span>Facebook</span></i>
-                    </div>
-                    <div class="instagram">
-                        <i class="fab fa-instagram"><span>Instagram</span></i>
-                    </div>
-                </div>
-                <div class="signup">
+                <div class="signup space">
                     Don't have account?
                     <a href="signup.php">Signup Now</a>
                 </div>
