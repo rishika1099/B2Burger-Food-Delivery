@@ -140,8 +140,12 @@ html, body {
 }
 
 /*FOOTER PART*/
+/* Keeps the footer at the bottom of the window when the page is short. */
+body { min-height: 100vh; }
 .main-footer {
     background-color: rgb(15, 15, 15);
+    position: sticky;
+    top: 100vh;
     padding: 0px;
     display: flex;
 }
