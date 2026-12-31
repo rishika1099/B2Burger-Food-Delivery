@@ -7,6 +7,10 @@ if (user()) {
 }
 $error = '';
 $login = field('login');
+$new = $_SESSION['signed_up'] ?? ''; // the email of an account made a moment ago
+if ($login === '') {
+    $login = $new;
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $password = $_POST['password'] ?? '';
@@ -16,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $error = 'Wrong email, phone or password.';
 }
-account_top('LOGIN', 'Login to your account', $error);
+account_top('LOGIN', 'Login to your account', $error, $new ? 'Account created. Log in to continue.' : '');
 ?>
                 <form method="post">
                     <?= csrf_field() ?>

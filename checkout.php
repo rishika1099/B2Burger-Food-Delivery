@@ -1,6 +1,7 @@
 <?php
 require 'includes/app.php';
 require 'includes/layout.php';
+require 'includes/stripe.php';
 
 $posted = $_SERVER['REQUEST_METHOD'] === 'POST';
 if ($posted) {
@@ -29,13 +30,13 @@ if (!user()) {
 
 // Step 2: the customer confirms the address and payment method.
 $error = '';
-$address = $posted ? field('address') : user()['address'];
+$address = $posted ? posted_address() : user();
 $phone = $posted ? field('phone') : user()['phone'];
 $payment = field('payment') ?: 'cod';
 $save_address = !$posted || field('save_address') === '1';
 if ($posted) {
-    if ($address === '' || mb_strlen($address) > 500) {
-        $error = 'Enter a delivery address (up to 500 characters).';
+    if ($error = address_error($address)) {
+        // Shown above the form.
     } elseif (!valid_phone(clean_phone($phone))) {
         $error = 'Enter a phone number with 10 to 15 digits.';
     } elseif (!in_array($payment, ['cod', 'online'], true)) {
@@ -45,13 +46,18 @@ if ($posted) {
     } else {
         db()->beginTransaction();
         try {
+            // Without a Stripe key there is no payment page, so online orders count as paid.
+            $status = $payment === 'online' && !stripe_key() ? 'paid' : 'pending';
             query(
                 'INSERT INTO orders (user_id, address, phone, payment_method, payment_status, total) VALUES (?, ?, ?, ?, ?, ?)',
-                [user()['id'], $address, clean_phone($phone), $payment, $payment === 'online' ? 'paid' : 'pending', $total]
+                [user()['id'], format_address($address), clean_phone($phone), $payment, $status, $total]
             );
             $order = db()->lastInsertId();
             if ($save_address) {
-                query('UPDATE users SET address = ? WHERE id = ?', [$address, user()['id']]);
+                query(
+                    'UPDATE users SET street = ?, unit = ?, city = ?, state = ?, zip = ? WHERE id = ?',
+                    [...array_values($address), user()['id']]
+                );
             }
             foreach ($lines as $line) {
                 query(
@@ -65,6 +71,9 @@ if ($posted) {
             throw $e;
         }
         unset($_SESSION['cart']);
+        if ($payment === 'online' && $status === 'pending') {
+            start_payment(['id' => $order, 'stripe_session' => null]);
+        }
         $_SESSION['placed'] = $order;
         redirect('orders.php');
     }
@@ -92,8 +101,8 @@ page_top('B2BURGER | CHECKOUT', 'menu.css', false, '<link rel="stylesheet" href=
             <form method="post" class="checkout-form">
                 <?= csrf_field() ?>
                 <input type="hidden" name="total" value="<?= e($total) ?>">
-                <label for="address">Delivery address</label>
-                <textarea id="address" name="address" rows="3" maxlength="500" required autocomplete="street-address"><?= e($address) ?></textarea>
+                <h3>Delivery address</h3>
+                <?php address_inputs($address) ?>
                 <label><input type="checkbox" name="save_address" value="1" <?= $save_address ? 'checked' : '' ?>> Save this address to my account</label>
                 <label for="phone">Phone</label>
                 <input id="phone" type="tel" name="phone" value="<?= e($phone) ?>" required autocomplete="tel">

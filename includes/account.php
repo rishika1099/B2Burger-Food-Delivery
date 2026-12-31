@@ -1,6 +1,6 @@
 <?php
 /** The shared frame of the login and signup pages. */
-function account_top(string $title, string $heading, string $error): void
+function account_top(string $title, string $heading, string $error, string $notice = ''): void
 { ?>
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
@@ -10,12 +10,15 @@ function account_top(string $title, string $heading, string $error): void
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="login.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-        <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="images/burger-icon.svg" type="image/svg+xml">
     </head>
     <body>
         <div class="bg-img">
             <div class="content">
                 <header><?= e($heading) ?></header>
+                <?php if ($notice && !$error): ?>
+                <p class="notice" role="status"><?= e($notice) ?></p>
+                <?php endif ?>
                 <?php if ($error): ?>
                 <p class="error" role="alert"><?= e($error) ?></p>
                 <?php endif ?>

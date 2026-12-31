@@ -20,23 +20,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'name' => field('name'),
             'email' => strtolower(field('email')),
             'phone' => field('phone'),
-            'address' => field('address'),
-        ];
+        ] + posted_address();
         $phone = clean_phone($form['phone']);
         // Email and phone are used to log in, so changing them needs the password.
         $login_changed = $form['email'] !== user()['email'] || $phone !== user()['phone'];
-        $error = details_error($form['name'], $form['email'], $form['phone']);
-        if (!$error && mb_strlen($form['address']) > 500) {
-            $error = 'Use an address of up to 500 characters.';
-        }
+        $error = details_error($form['name'], $form['email'], $form['phone']) ?: address_error($form);
         if (!$error && $login_changed && !password_verify($current, $hash)) {
             $error = 'Enter your current password to change your email or phone.';
         }
         if (!$error) {
             try {
                 query(
-                    'UPDATE users SET name = ?, email = ?, phone = ?, address = ? WHERE id = ?',
-                    [$form['name'], $form['email'], $phone, $form['address'], user()['id']]
+                    'UPDATE users SET name = ?, email = ?, phone = ?, street = ?, unit = ?, city = ?, state = ?, zip = ? WHERE id = ?',
+                    [$form['name'], $form['email'], $phone, ...array_values(posted_address()), user()['id']]
                 );
                 $_SESSION['saved'] = 'Your details have been saved.';
                 redirect('profile.php');
@@ -81,8 +77,7 @@ page_top('B2BURGER | MY ACCOUNT', 'menu.css', false, '<link rel="stylesheet" hre
                 <input id="email" type="email" name="email" value="<?= e($form['email']) ?>" required maxlength="190" autocomplete="email">
                 <label for="phone">Phone</label>
                 <input id="phone" type="tel" name="phone" value="<?= e($form['phone']) ?>" required autocomplete="tel">
-                <label for="address">Delivery address (filled in for you at checkout)</label>
-                <textarea id="address" name="address" rows="3" maxlength="500" autocomplete="street-address"><?= e($form['address']) ?></textarea>
+                <?php address_inputs($form) ?>
                 <label for="confirm">Current password (only needed to change your email or phone)</label>
                 <input id="confirm" type="password" name="current_password" autocomplete="current-password">
                 <button class="btn btn-purchase" type="submit">SAVE DETAILS</button>

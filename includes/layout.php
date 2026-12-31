@@ -12,7 +12,7 @@ function page_top(string $title, string $css, bool $cart = false, string $head =
         <?= $head ?>
 
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css">
-        <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="images/burger-icon.svg" type="image/svg+xml">
     </head>
     <body>
         <header class="main-header">

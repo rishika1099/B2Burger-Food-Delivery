@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 const MAX_QUANTITY = 20;
 
+require __DIR__ . '/address.php';
+
 $https = ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || !empty($_SERVER['HTTPS']);
 session_start([
     'cookie_httponly' => true,
@@ -87,7 +89,7 @@ function user(): ?array
     static $user = false;
     if ($user === false) {
         $id = $_SESSION['user_id'] ?? null;
-        $user = $id ? (query('SELECT id, name, email, phone, address FROM users WHERE id = ?', [$id])->fetch() ?: null) : null;
+        $user = $id ? (query('SELECT id, name, email, phone, street, unit, city, state, zip FROM users WHERE id = ?', [$id])->fetch() ?: null) : null;
     }
     return $user;
 }
@@ -96,6 +98,7 @@ function log_in(int $id): never
 {
     session_regenerate_id(true);
     $_SESSION['user_id'] = $id;
+    unset($_SESSION['signed_up']);
     redirect(empty($_SESSION['cart']) ? 'menu.php' : 'checkout.php');
 }
 

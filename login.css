@@ -6,8 +6,13 @@
   user-select: none;
 }
 .bg-img{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
   background: url('images/login-background.jpg');
-  height: 100vh;
   background-size: cover;
   background-position: center;
 }
@@ -21,14 +26,12 @@
   background: rgba(0,0,0,0.7);
 }
 .content{
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: relative;
   z-index: 999;
   text-align: center;
   padding: 60px 32px;
   width: 370px;
-  transform: translate(-50%,-50%);
+  max-width: 100%;
   background: rgba(255,255,255,0.04);
   box-shadow: -1px 4px 28px 0px rgba(0,0,0,0.75);
 }
@@ -51,7 +54,7 @@
   width: 40px;
   line-height: 45px;
 }
-.field input{
+.field input, .field select{
   height: 100%;
   width: 100%;
   background: transparent;
@@ -163,4 +166,37 @@ i span{
   margin: 0 0 16px 0;
   font-size: 14px;
   font-family: 'Poppins',sans-serif;
+}
+.notice{
+  color: white;
+  background: rgba(60,140,60,0.75);
+  padding: 10px;
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-family: 'Poppins',sans-serif;
+}
+
+/* Signup: a wider box with the fields side by side. Phones get one column. */
+.content:has(.grid){
+  width: 680px;
+  padding: 40px 32px;
+}
+.grid{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.grid .field{
+  grid-column: span 6;
+}
+.grid .field span:first-child{
+  flex: 0 0 40px;
+}
+.grid .field input, .grid .field select{
+  min-width: 0;
+}
+@media (min-width: 640px){
+  .grid .half{ grid-column: span 3; }
+  .grid .third{ grid-column: span 2; }
+  .grid .two-thirds{ grid-column: span 4; }
 }

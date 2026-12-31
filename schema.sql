@@ -10,7 +10,11 @@ CREATE TABLE IF NOT EXISTS users (
     email         VARCHAR(190) NOT NULL UNIQUE,
     phone         VARCHAR(15)  NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    address       VARCHAR(500) NOT NULL DEFAULT '',
+    street        VARCHAR(150) NOT NULL,
+    unit          VARCHAR(50)  NOT NULL,
+    city          VARCHAR(100) NOT NULL,
+    state         CHAR(2)      NOT NULL,
+    zip           VARCHAR(10)  NOT NULL,
     created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -38,6 +42,7 @@ CREATE TABLE IF NOT EXISTS orders (
     phone          VARCHAR(15)  NOT NULL,
     payment_method ENUM('cod', 'online') NOT NULL,
     payment_status ENUM('pending', 'paid') NOT NULL,
+    stripe_session VARCHAR(255) NULL,
     total          DECIMAL(10,2) NOT NULL,
     created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)

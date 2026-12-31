@@ -12,7 +12,8 @@ A burger restaurant website where customers browse a menu, fill a cart, create a
 - Sign up, then log in with an email or phone number. Passwords are stored as bcrypt hashes.
 - 20 menu items in four categories, read from the database
 - Cart with quantities from 1 to 20, kept if you have to log in at checkout
-- Checkout with address, phone, and cash on delivery or a pretend online payment. No card is asked for and no money moves.
+- US delivery address, saved at signup and filled in at checkout
+- Cash on delivery, or online payment on Stripe's checkout page in test mode
 - My Account page to edit name, email, phone, saved address and password. Changing the email, phone or password needs the current password.
 - Order history that only the customer who ordered can see
 - Prices and totals are calculated on the server. Forms carry a CSRF token and all queries use prepared statements.
@@ -24,9 +25,13 @@ A burger restaurant website where customers browse a menu, fill a cart, create a
 3. In phpMyAdmin, import `schema.sql`. It creates the `b2burger` database and the menu.
 4. Open http://localhost/B2Burger/
 
-If you imported `schema.sql` before the saved address was added, run this once: `ALTER TABLE b2burger.users ADD address VARCHAR(500) NOT NULL DEFAULT '';`
+If you imported an older `schema.sql`, delete the `b2burger` database in phpMyAdmin and import again. This erases local accounts and orders.
 
 The defaults in `includes/config.php` match a fresh XAMPP install (user `root`, no password). To change them, edit that file or set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASS`.
+
+## Online payment
+
+Set the environment variable `STRIPE_SECRET_KEY` to a Stripe **test** key (`sk_test_...`). Live keys are refused, so no real money can move. Pay with Stripe's test card `4242 4242 4242 4242`, any future date and any CVC. Without a key, online orders are marked as paid without a payment page.
 
 ## Hosted demo
 
