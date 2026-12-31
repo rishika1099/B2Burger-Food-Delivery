@@ -210,3 +210,40 @@ html, body {
     background-color: rgba(20, 20, 20);
     border-radius: 5px;
 }
+
+/* On narrow windows, stack the welcome text instead of overlapping it. */
+@media (max-width: 1250px) {
+    .content-section {
+        background-position: 32% top;
+        height: calc(100vh - 85px);
+        min-height: 560px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .introduction {
+        width: 100%;
+        padding: 30px 20px;
+        text-align: center;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.85) 35%);
+    }
+    .section-header, .section-para, .button {
+        position: static;
+    }
+    .section-header, .section-para {
+        margin: 0 0 16px;
+        font-size: clamp(24px, 5vw, 40px);
+    }
+    .main-nav a, .nav-button {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .col-md-4 {
+        flex-grow: 0;
+        padding: 0 12px;
+    }
+}

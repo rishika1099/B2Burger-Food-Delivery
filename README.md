@@ -35,11 +35,11 @@ The defaults in `includes/config.php` match a fresh XAMPP install (user `root`, 
 
 ## Limits
 
-The layout uses fixed positions and is designed for a desktop window about 1520px wide. The icons and login fonts need an internet connection.
+The layout is designed for a desktop window about 1520px wide. The home page also adapts to phones; the menu page is best on a desktop. The icons and login fonts need an internet connection.
 
 ## Image credits
 
-The food photos are from Unsplash, under the [Unsplash License](https://unsplash.com/license). They were cut out and placed on the same wooden table, which is also an Unsplash photo. The macaroons were recoloured to look like blueberry. `desserts.jpg` and `drinks1.jpg` combine photos from the list. The login background comes from the original project and belongs to its photographer.
+The photos are from Unsplash, under the [Unsplash License](https://unsplash.com/license), except the menu banner (`Menu.jpg`) and login background, which come from the original project and belong to their photographers. The 20 menu items were cut out and placed on the same wooden table, also an Unsplash photo. The macaroons were recoloured to look like blueberry. The home photo is mirrored and cropped.
 
 - `alootikkiburger.jpg`: https://images.unsplash.com/photo-1767065703793-7012f5fced19
 - `brownie.jpg`: https://images.unsplash.com/photo-1605190557072-1fe6a230ee65
@@ -53,16 +53,17 @@ The food photos are from Unsplash, under the [Unsplash License](https://unsplash
 - `frenchfries.jpg`: https://images.unsplash.com/photo-1630384060421-cb20d0e0649d
 - `garlicbread.jpg`: https://images.unsplash.com/photo-1619535860434-ba1d8fa12536
 - `hamburger.jpg`: https://images.unsplash.com/photo-1611309454921-16cef3438ee0
-- `Homepage2.jpg`: https://images.unsplash.com/photo-1571091655789-405eb7a3a3a8
+- `Homepage2.jpg`: https://images.unsplash.com/photo-1610614991969-ceeb293e7ff5
 - `icecoffee.jpg`: https://images.unsplash.com/photo-1642647391072-6a2416f048e5
 - `iceicream.jpg`: https://images.unsplash.com/photo-1724805053611-54c999f9c70c
 - `lemonicetea.jpg`: https://images.unsplash.com/photo-1556679343-c7306c1976bc
 - `macaroon.jpg`: https://images.unsplash.com/photo-1680814774075-f810a763df78
-- `Menu.jpg`: https://images.unsplash.com/photo-1625683257212-116d74981941
 - `Oreoshake.jpg`: https://images.unsplash.com/photo-1572490122747-3968b75cc699
 - `potatopattyburger.jpg`: https://images.unsplash.com/photo-1520073201527-6b044ba2ca9f
 - `potatopops.jpg`: https://images.unsplash.com/photo-1690642109209-18176b898182
 - `sides.jpg`: https://images.unsplash.com/photo-1709164632728-8a943456dd0a
 - `strawberrymilkshake.jpg`: https://images.unsplash.com/photo-1611928237590-087afc90c6fd
 - `veggieburger.jpg`: https://images.unsplash.com/photo-1603064752734-4c48eff53d05
+- `desserts.jpg`: https://images.unsplash.com/photo-1605807646983-377bc5a76493
+- `drinks1.jpg`: https://images.unsplash.com/photo-1556679343-c7306c1976bc
 - Wooden table: https://images.unsplash.com/photo-1659259396550-c34facca2277
