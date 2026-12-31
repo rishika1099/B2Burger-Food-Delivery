@@ -29,9 +29,10 @@ if (!user()) {
 
 // Step 2: the customer confirms the address and payment method.
 $error = '';
-$address = field('address');
+$address = $posted ? field('address') : user()['address'];
 $phone = $posted ? field('phone') : user()['phone'];
 $payment = field('payment') ?: 'cod';
+$save_address = !$posted || field('save_address') === '1';
 if ($posted) {
     if ($address === '' || mb_strlen($address) > 500) {
         $error = 'Enter a delivery address (up to 500 characters).';
@@ -49,6 +50,9 @@ if ($posted) {
                 [user()['id'], $address, clean_phone($phone), $payment, $payment === 'online' ? 'paid' : 'pending', $total]
             );
             $order = db()->lastInsertId();
+            if ($save_address) {
+                query('UPDATE users SET address = ? WHERE id = ?', [$address, user()['id']]);
+            }
             foreach ($lines as $line) {
                 query(
                     'INSERT INTO order_items (order_id, menu_item_id, name, unit_price, quantity) VALUES (?, ?, ?, ?, ?)',
@@ -91,6 +95,7 @@ page_top('B2BURGER | CHECKOUT', 'menu.css', false, '<link rel="stylesheet" href=
                 <input type="hidden" name="total" value="<?= e($total) ?>">
                 <label for="address">Delivery address</label>
                 <textarea id="address" name="address" rows="3" maxlength="500" required autocomplete="street-address"><?= e($address) ?></textarea>
+                <label><input type="checkbox" name="save_address" value="1" <?= $save_address ? 'checked' : '' ?>> Save this address to my account</label>
                 <label for="phone">Phone</label>
                 <input id="phone" type="tel" name="phone" value="<?= e($phone) ?>" required autocomplete="tel">
                 <fieldset>

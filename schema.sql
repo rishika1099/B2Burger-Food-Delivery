@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
     email         VARCHAR(190) NOT NULL UNIQUE,
     phone         VARCHAR(15)  NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
+    address       VARCHAR(500) NOT NULL DEFAULT '',
     created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 

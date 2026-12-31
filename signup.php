@@ -12,15 +12,11 @@ $phone = field('phone');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-    if ($name === '' || mb_strlen($name) > 100) {
-        $error = 'Enter your name (up to 100 characters).';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
-        $error = 'Enter a valid email address.';
-    } elseif (!valid_phone(clean_phone($phone))) {
-        $error = 'Enter a phone number with 10 to 15 digits.';
-    } elseif (strlen($password) < 8 || strlen($password) > 72) {
+    $error = details_error($name, $email, $phone);
+    if (!$error && !valid_password($password)) {
         $error = 'Use a password of 8 to 72 characters.';
-    } else {
+    }
+    if (!$error) {
         try {
             query(
                 'INSERT INTO users (name, email, phone, password_hash) VALUES (?, ?, ?, ?)',
@@ -28,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             log_in((int) db()->lastInsertId());
         } catch (PDOException $e) {
-            if (($e->errorInfo[1] ?? 0) !== 1062) { // 1062: duplicate value in a UNIQUE column
+            if (!is_duplicate($e)) {
                 throw $e;
             }
             $error = 'An account with this email or phone already exists.';

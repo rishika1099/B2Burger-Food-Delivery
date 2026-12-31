@@ -17,7 +17,8 @@
 .notice { padding: 12px 16px; border: 1px solid #51eb32; border-radius: 10px; }
 .notice.error { border-color: #ff6b6b; }
 .checkout-form > label { display: block; margin: 16px 0 6px; }
-.checkout-form textarea, .checkout-form input[type="tel"] {
+.checkout-form textarea, .checkout-form input[type="tel"], .checkout-form input[type="text"],
+.checkout-form input[type="email"], .checkout-form input[type="password"] {
     width: 100%;
     padding: 10px;
     font-size: 1.1em;
@@ -28,4 +29,5 @@
 .checkout-form fieldset { margin-top: 20px; border: 1px solid #555; border-radius: 10px; }
 .checkout-form fieldset label { display: block; padding: 8px; }
 
-.demo { color: #f5d76e; }
+.page .demo { color: #f5d76e; }
+.checkout-form .btn-purchase { width: auto; height: auto; padding: 6px 24px; white-space: nowrap; }

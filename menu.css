@@ -386,3 +386,18 @@ body{
     background-color: rgba(20, 20, 20);
     border-radius: 5px;
 }
+
+/* On phones, keep the logo and all links on one line. */
+@media (max-width: 600px) {
+    .main-nav {
+        font-size: 12px;
+    }
+    .main-nav img {
+        width: 80px;
+        margin-top: 8px;
+    }
+    .main-nav a, .nav-button {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+}

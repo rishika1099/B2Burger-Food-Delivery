@@ -86,7 +86,7 @@ function user(): ?array
     static $user = false;
     if ($user === false) {
         $id = $_SESSION['user_id'] ?? null;
-        $user = $id ? (query('SELECT id, name, email, phone FROM users WHERE id = ?', [$id])->fetch() ?: null) : null;
+        $user = $id ? (query('SELECT id, name, email, phone, address FROM users WHERE id = ?', [$id])->fetch() ?: null) : null;
     }
     return $user;
 }
@@ -107,6 +107,32 @@ function clean_phone(string $phone): string
 function valid_phone(string $phone): bool
 {
     return (bool) preg_match('/^\d{10,15}$/', $phone);
+}
+
+function valid_password(string $password): bool
+{
+    return strlen($password) >= 8 && strlen($password) <= 72; // bcrypt ignores anything after 72 bytes
+}
+
+/** Checks shared by signup and My Account. Returns '' when everything is fine. */
+function details_error(string $name, string $email, string $phone): string
+{
+    if ($name === '' || mb_strlen($name) > 100) {
+        return 'Enter your name (up to 100 characters).';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
+        return 'Enter a valid email address.';
+    }
+    if (!valid_phone(clean_phone($phone))) {
+        return 'Enter a phone number with 10 to 15 digits.';
+    }
+    return '';
+}
+
+/** True when a save failed because a UNIQUE column (email or phone) already has the value. */
+function is_duplicate(PDOException $e): bool
+{
+    return ($e->errorInfo[1] ?? 0) === 1062;
 }
 
 /** Prices always come from the database, never from the browser. Money is added up in cents. */

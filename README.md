@@ -13,6 +13,7 @@ A burger restaurant website where customers browse a menu, fill a cart, create a
 - 20 menu items in four categories, read from the database
 - Cart with quantities from 1 to 20, kept if you have to log in at checkout
 - Checkout with address, phone, and cash on delivery or a pretend online payment. No card is asked for and no money moves.
+- My Account page to edit name, email, phone, saved address and password. Changing the email, phone or password needs the current password.
 - Order history that only the customer who ordered can see
 - Prices and totals are calculated on the server. Forms carry a CSRF token and all queries use prepared statements.
 
@@ -22,6 +23,8 @@ A burger restaurant website where customers browse a menu, fill a cart, create a
 2. Start Apache and MySQL.
 3. In phpMyAdmin, import `schema.sql`. It creates the `b2burger` database and the menu.
 4. Open http://localhost/B2Burger/
+
+If you imported `schema.sql` before the saved address was added, run this once: `ALTER TABLE b2burger.users ADD address VARCHAR(500) NOT NULL DEFAULT '';`
 
 The defaults in `includes/config.php` match a fresh XAMPP install (user `root`, no password). To change them, edit that file or set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASS`.
 

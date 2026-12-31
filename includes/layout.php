@@ -25,6 +25,7 @@ function page_top(string $title, string $css, bool $cart = false, string $head =
                     <button class="nav-button" type="submit">LOGOUT</button>
                 </form>
                 <a href="orders.php" style="float:right">ORDERS</a>
+                <a href="profile.php" style="float:right">ACCOUNT</a>
                 <?php else: ?>
                 <a href="login.php" style="float:right">LOGIN</a>
                 <?php endif ?>
