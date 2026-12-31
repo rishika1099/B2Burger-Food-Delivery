@@ -33,10 +33,7 @@ account_top('LOGIN', 'Login to your account', $error, $new ? 'Account created. L
                         <input type="password" name="password" class="pass-key" required placeholder="Password" autocomplete="current-password">
                         <span class="show">SHOW</span>
                     </div>
-                    <div class="pass">
-                        <a href="#">Forgot Password?</a>
-                    </div>
-                    <div class="field">
+                    <div class="field space">
                         <input type="submit" value="LOGIN">
                     </div>
                 </form>
