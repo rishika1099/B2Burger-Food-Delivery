@@ -19,6 +19,7 @@ function page_top(string $title, string $css, bool $cart = false, string $head =
             <nav class="main-nav nav">
                 <img src="images/B2BLOGO.svg" style="float:left" width="130" alt="B2Burger">
                 <a href="index.php">HOME</a>
+                <a href="menu.php">MENU</a>
                 <?php if (user()): ?>
                 <form method="post" action="logout.php" style="float:right">
                     <?= csrf_field() ?>
