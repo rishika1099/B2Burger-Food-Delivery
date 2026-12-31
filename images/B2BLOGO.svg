@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 21 1141 357" width="1141" height="357">
+<rect y="21" width="1141" height="357"/>
+<path fill="#9ddcf9" d="M22 105 224 34 212 150 192 318 72 366 60 290 34 160z"/>
+<path d="M118 60h70v60h-70z"/>
+<g stroke="#1a1208" stroke-width="5">
+<path fill="#ffe600" d="M130 54h46v34h-46z"/><path stroke="#5a3a1a" stroke-width="9" d="M128 54v52"/>
+<path fill="#d9a03f" d="M34 172c10-44 48-70 95-70s85 26 95 70z"/>
+<rect fill="#d9a03f" x="22" y="262" width="215" height="35" rx="16"/>
+<rect fill="#6f4326" x="22" y="236" width="215" height="36" rx="17"/>
+<path fill="#ffe600" d="M36 216h187v20l-28 2-30 20-34-22H36z"/>
+<rect fill="#7ccb25" x="22" y="173" width="215" height="41" rx="18"/>
+</g>
+<g fill="none" stroke="#fff200" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+<path id="b" d="M285 122V265H320C371 265 371 193 325 193H285M325 193C368 193 368 122 320 122H285"/>
+<path d="M396 152C398 112 456 112 456 152C456 180 420 215 398 265H457"/>
+<use href="#b" x="213"/>
+<path d="M607 122V228C607 278 677 278 677 228V122"/>
+<path id="r" d="M718 265V122H753C802 122 802 197 753 197H718M757 197C780 200 780 225 788 265"/>
+<path d="M895 152C892 112 827 112 827 158V228C827 278 896 278 896 228V206H868"/>
+<path d="M994 122H935V265H994M935 193H982"/>
+<use href="#r" x="312"/>
+</g></svg>

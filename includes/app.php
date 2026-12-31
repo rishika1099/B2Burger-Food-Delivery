@@ -1,0 +1,127 @@
+<?php
+declare(strict_types=1);
+
+const MAX_QUANTITY = 20;
+
+session_start([
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || !empty($_SERVER['HTTPS']),
+    'use_strict_mode' => true,
+]);
+
+function db(): PDO
+{
+    static $pdo = null;
+    if ($pdo === null) {
+        $c = require __DIR__ . '/config.php';
+        try {
+            $pdo = new PDO(
+                "mysql:host={$c['host']};port={$c['port']};dbname={$c['name']};charset=utf8mb4",
+                $c['user'],
+                $c['pass'],
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false,
+                ]
+            );
+        } catch (PDOException $e) {
+            error_log('B2Burger database: ' . $e->getMessage());
+            http_response_code(503);
+            exit('Cannot reach the database. Start MySQL, import schema.sql, and check includes/config.php.');
+        }
+    }
+    return $pdo;
+}
+
+function query(string $sql, array $params = []): PDOStatement
+{
+    $statement = db()->prepare($sql);
+    $statement->execute($params);
+    return $statement;
+}
+
+function e(string|int|float|null $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+/** The hosted copy sets DEMO=1. A normal install shows nothing. */
+function demo_note(): string
+{
+    return getenv('DEMO') ? '<p class="demo">Student demo: no food is delivered. Use made-up details. Accounts and orders are erased whenever the site restarts.</p>' : '';
+}
+
+function redirect(string $page): never
+{
+    header("Location: $page", true, 303);
+    exit;
+}
+
+/** A text field from the submitted form, trimmed. Anything that is not text becomes ''. */
+function field(string $name): string
+{
+    $value = $_POST[$name] ?? '';
+    return is_string($value) ? trim($value) : '';
+}
+
+function csrf_field(): string
+{
+    $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+    return '<input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '">';
+}
+
+/** Rejects forms that did not come from this site. */
+function check_csrf(): void
+{
+    if (!hash_equals($_SESSION['csrf'] ?? '', field('csrf')) || field('csrf') === '') {
+        http_response_code(400);
+        exit('This form has expired. Go back, reload the page and try again.');
+    }
+}
+
+function user(): ?array
+{
+    static $user = false;
+    if ($user === false) {
+        $id = $_SESSION['user_id'] ?? null;
+        $user = $id ? (query('SELECT id, name, email, phone FROM users WHERE id = ?', [$id])->fetch() ?: null) : null;
+    }
+    return $user;
+}
+
+function log_in(int $id): never
+{
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $id;
+    redirect(empty($_SESSION['cart']) ? 'menu.php' : 'checkout.php');
+}
+
+/** Keeps digits only, so "98765 43210" and "9876543210" are the same phone. */
+function clean_phone(string $phone): string
+{
+    return preg_replace('/\D/', '', $phone);
+}
+
+function valid_phone(string $phone): bool
+{
+    return (bool) preg_match('/^\d{10,15}$/', $phone);
+}
+
+/** Prices always come from the database, never from the browser. Money is added up in cents. */
+function cart_lines(): array
+{
+    $cart = $_SESSION['cart'] ?? [];
+    if (!$cart) {
+        return [[], '0.00'];
+    }
+    $marks = implode(',', array_fill(0, count($cart), '?'));
+    $lines = query("SELECT id, name, price, image FROM menu_items WHERE available = 1 AND id IN ($marks) ORDER BY id", array_keys($cart))->fetchAll();
+    $cents = 0;
+    foreach ($lines as &$line) {
+        $line['quantity'] = $cart[$line['id']];
+        $cents += (int) round($line['price'] * 100) * $line['quantity'];
+    }
+    return [$lines, number_format($cents / 100, 2, '.', '')];
+}

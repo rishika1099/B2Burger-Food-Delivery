@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" fill="#4aa8ea"/>
+<g fill="none" stroke="#4b4f58" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M52 100C24 88 28 62 32 28M32 52 58 38M148 100C176 88 172 62 164 18M170 46 140 28"/></g>
+<g stroke="#3a1d0c" stroke-width="4"><path fill="#f08a24" d="M52 90C56 56 78 46 101 46S146 56 150 90z"/><rect x="50" y="120" width="102" height="20" rx="9" fill="#f08a24"/><rect x="48" y="104" width="106" height="18" rx="8" fill="#5b2a1c"/><path fill="#ffd21f" d="M52 98h98l-22 14-18-8-16 8z"/><rect x="46" y="86" width="110" height="14" rx="7" fill="#46a02b"/></g>
+<g fill="#fff"><ellipse cx="82" cy="64" rx="6" ry="3"/><ellipse cx="103" cy="58" rx="6" ry="3"/><ellipse cx="124" cy="66" rx="6" ry="3"/></g>
+<text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="34" textLength="176" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#3b3f47" stroke-width="7" paint-order="stroke">B2BURGER</text></svg>
